@@ -1,0 +1,18 @@
+document.getElementById('calcBtn').addEventListener('click', function() {
+    const price = parseFloat(document.getElementById('price').value);
+    
+    // それぞれのチェックボックスの状態を取得
+    const isStockholder = document.getElementById('stockholder').checked;
+    const isGold = document.getElementById('goldMember').checked;
+    
+    // 割引率を合計する
+    let totalDiscount = 0;
+    if (isStockholder) totalDiscount += 0.05;
+    if (isGold) totalDiscount += 0.05;
+    
+    // 支払い額の計算 (元の金額 × (1 - 合計割引率))
+    const finalPrice = price * (1 - totalDiscount);
+    
+    document.getElementById('result').innerText = 
+        `合計割引率: ${totalDiscount * 100}% / 支払額: ${Math.floor(finalPrice)}円`;
+});
